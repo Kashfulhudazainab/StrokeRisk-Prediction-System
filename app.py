@@ -1,108 +1,96 @@
-        .configure(background="transparent")
-        .configure_view(strokeWidth=0, fill="transparent")
-    )
-
-    st.altair_chart(chart, use_container_width=True)
-
-    st.divider()
-    st.subheader("Performance Interpretation")
-
-    st.write(
-        "- The model identified 33 out of 40 actual stroke cases "
-        "in the validation dataset."
-    )
-    st.write(
-        "- Recall of 82.50% indicates that most actual positive cases "
-        "were identified."
-    )
-    st.write(
-        "- Precision of 13.98% indicates that many positive predictions "
-        "were false alarms."
-    )
-
-    st.warning(
-        "This is an educational research prototype, not a medical "
-        "diagnostic tool. It must not be used for real clinical decisions."
-    )
+import os
+import streamlit as st
+import streamlit.components.v1 as components
+import pandas as pd
+import numpy as np
+import joblib
+import shap
+import matplotlib.pyplot as plt
+import altair as alt
 
 
 # --------------------------------
-# ABOUT PROJECT PAGE
+# PAGE CONFIGURATION & SHARE URL
 # --------------------------------
 
-elif page == "About Project":
+st.set_page_config(
+    page_title="StrokeRisk AI",
+    page_icon="🧠",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
-    st.title("About StrokeRisk AI")
+SHARE_URL = (
+    os.getenv("APP_SHARE_URL")
+    or (st.secrets["APP_SHARE_URL"] if "APP_SHARE_URL" in st.secrets else "")
+    or ""
+)
 
-    st.write(
-        "StrokeRisk AI is an academic project that uses "
-        "machine learning and explainable AI to explore "
-        "stroke prediction."
-    )
 
-    st.subheader("Technology Stack")
+# --------------------------------
+# SESSION STATE
+# --------------------------------
 
-    technologies = pd.DataFrame({
-        "Technology": [
-            "Python",
-            "Pandas",
-            "NumPy",
-            "Scikit-learn",
-            "SHAP",
-            "Streamlit"
-        ],
-        "Purpose": [
-            "Programming language",
-            "Data processing",
-            "Numerical operations",
-            "Machine learning",
-            "Model explanations",
-            "Web application"
-        ]
-    })
+if "prediction_result" not in st.session_state:
+    st.session_state.prediction_result = None
 
-    st.dataframe(
-        technologies,
-        use_container_width=True,
-        hide_index=True
-    )
+if "patient_data" not in st.session_state:
+    st.session_state.patient_data = None
 
-    st.subheader("Machine Learning Model")
-    st.write("Logistic Regression")
+if "scroll_to_results" not in st.session_state:
+    st.session_state.scroll_to_results = False
 
-    st.subheader("Explainability Method")
-    st.write("SHAP (SHapley Additive exPlanations)")
+if "close_sidebar_requested" not in st.session_state:
+    st.session_state.close_sidebar_requested = False
 
-    st.warning(
-        "This application is an educational prototype. "
-        "It has not been clinically validated and must not "
-        "be used to diagnose stroke or make medical decisions."
-    )
 
-    st.divider()
-    st.subheader("Project Limitations")
+def request_sidebar_close():
+    st.session_state.close_sidebar_requested = True
 
-    st.write(
-        "- The dataset contains an imbalanced number of stroke and non-stroke cases."
-    )
-    st.write("- The model may produce false positive predictions.")
-    st.write(
-        "- The dataset may not represent every population or patient group."
-    )
-    st.write(
-        "- Model predictions are based on patterns in historical data."
-    )
-    st.write(
-        "- SHAP explains model behaviour, but does not establish medical causes."
-    )
 
-    st.warning(
-        "This system is developed for educational and research purposes only. "
-        "It is not a substitute for professional medical advice, diagnosis, "
-        "or treatment."
-    )
+# --------------------------------
+# LIGHT TEAL THEME & STYLES
+# --------------------------------
 
-    if SHARE_URL:
-        st.divider()
-        st.subheader("Share StrokeRisk AI")
-        st.write(f"Share this app with others: [{SHARE_URL}]({SHARE_URL})")
+st.markdown("""
+<style>
+
+/* Hide top-right toolbar & menu while keeping sidebar toggle accessible */
+[data-testid="stToolbarActions"],
+[data-testid="stMainMenu"],
+.stDeployButton {
+    display: none !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Main page background */
+.stApp {
+    background: linear-gradient(125deg, #F3FAF8, #E7F4F1, #F7FAF9, #EAF5F2) !important;
+    background-size: 300% 300% !important;
+    animation: tealBackground 22s ease infinite;
+    color: #183B36 !important;
+}
+
+@keyframes tealBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    max-width: 1250px;
+}
+
+/* Typography */
+.stApp, .stApp p, .stApp li, .stApp label,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stMetricLabel"],
+.stApp [data-testid="stMetricDelta"] {
