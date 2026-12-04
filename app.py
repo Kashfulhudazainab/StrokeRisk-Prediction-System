@@ -18,174 +18,122 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Set APP_SHARE_URL in environment variables or Streamlit secrets once deployed
+# Set APP_SHARE_URL in environment variables or .streamlit/secrets.toml once deployed
 SHARE_URL = (
     os.getenv("APP_SHARE_URL")
     or (st.secrets["APP_SHARE_URL"] if "APP_SHARE_URL" in st.secrets else "")
     or ""
 )
 
-# Default to Dark Mode as requested
-if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = True
-
-dark_mode = st.session_state.dark_mode
-
 
 # --------------------------------
-# THEME PALETTE & STYLES
+# LIGHT TEAL THEME & STYLES
 # --------------------------------
 
-if dark_mode:
-    bg_gradient = "linear-gradient(135deg, #071312 0%, #0C1F1D 50%, #081514 100%)"
-    sidebar_bg = "linear-gradient(180deg, #0B1B19 0%, #071211 100%)"
-    surface_bg = "rgba(15, 36, 33, 0.86)"
-    surface_solid = "#0F2421"
-    input_bg = "#122B28"
-    border_color = "#1E4640"
-    hover_border = "#2DD4BF"
-    text_primary = "#E6F4F1"
-    text_secondary = "#9EC4BC"
-    heading_color = "#5EEAD4"
-    accent_main = "#0D9488"
-    accent_bright = "#14B8A6"
-    progress_track = "#163531"
-    alert_bg = "rgba(13, 148, 136, 0.16)"
-    alert_border = "#1F5E56"
-    shadow_card = "0 8px 24px rgba(0, 0, 0, 0.35)"
-    mpl_fig_bg = "#0F2421"
-    mpl_ax_bg = "#0F2421"
-    mpl_text = "#E6F4F1"
-    mpl_grid = "#234E48"
-    pos_bar_color = "#2DD4BF"
-    neg_bar_color = "#F59E0B"
-else:
-    bg_gradient = "linear-gradient(125deg, #F3FAF8, #E7F4F1, #F7FAF9, #EAF5F2)"
-    sidebar_bg = "linear-gradient(180deg, #FFFFFF 0%, #EAF5F2 100%)"
-    surface_bg = "rgba(255, 255, 255, 0.92)"
-    surface_solid = "#FFFFFF"
-    input_bg = "#FFFFFF"
-    border_color = "#C9E0D9"
-    hover_border = "#55A99A"
-    text_primary = "#183B36"
-    text_secondary = "#49645E"
-    heading_color = "#104B43"
-    accent_main = "#087F73"
-    accent_bright = "#0D9488"
-    progress_track = "#D3E9E3"
-    alert_bg = "#E5F3EF"
-    alert_border = "#B9DCD2"
-    shadow_card = "0 5px 18px rgba(20, 83, 70, 0.06)"
-    mpl_fig_bg = "#FFFFFF"
-    mpl_ax_bg = "#FFFFFF"
-    mpl_text = "#183B36"
-    mpl_grid = "#CBD5E1"
-    pos_bar_color = "#0D9488"
-    neg_bar_color = "#E49A78"
-
-st.markdown(f"""
+st.markdown("""
 <style>
 
 /* Hide top-right toolbar & menu while keeping sidebar toggle accessible */
 [data-testid="stToolbarActions"],
 [data-testid="stMainMenu"],
-.stDeployButton {{
+.stDeployButton {
     display: none !important;
-}}
+}
 
-header[data-testid="stHeader"] {{
+header[data-testid="stHeader"] {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-}}
+}
 
 /* Main page background */
-.stApp {{
-    background: {bg_gradient} !important;
-    background-size: 250% 250% !important;
-    animation: tealBackground 24s ease infinite;
-    color: {text_primary} !important;
-}}
+.stApp {
+    background: linear-gradient(125deg, #F3FAF8, #E7F4F1, #F7FAF9, #EAF5F2) !important;
+    background-size: 300% 300% !important;
+    animation: tealBackground 22s ease infinite;
+    color: #183B36 !important;
+}
 
-@keyframes tealBackground {{
-    0% {{ background-position: 0% 50%; }}
-    50% {{ background-position: 100% 50%; }}
-    100% {{ background-position: 0% 50%; }}
-}}
+@keyframes tealBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
-.block-container {{
+.block-container {
     padding-top: 1.5rem;
     padding-bottom: 3rem;
     max-width: 1250px;
-}}
+}
 
 /* Typography */
 .stApp, .stApp p, .stApp li, .stApp label,
 .stApp [data-testid="stMarkdownContainer"],
 .stApp [data-testid="stWidgetLabel"] p,
 .stApp [data-testid="stMetricLabel"],
-.stApp [data-testid="stMetricDelta"] {{
-    color: {text_primary} !important;
-}}
+.stApp [data-testid="stMetricDelta"] {
+    color: #183B36 !important;
+}
 
 .stApp h1, .stApp h2, .stApp h3, .stApp h4,
-.stApp h5, .stApp h6 {{
-    color: {heading_color} !important;
+.stApp h5, .stApp h6 {
+    color: #104B43 !important;
     font-weight: 700 !important;
-}}
+}
 
 .stApp [data-testid="stCaptionContainer"],
-.stApp [data-testid="stCaptionContainer"] * {{
-    color: {text_secondary} !important;
-}}
+.stApp [data-testid="stCaptionContainer"] * {
+    color: #49645E !important;
+}
 
 /* Sidebar */
 [data-testid="stSidebar"],
-[data-testid="stSidebarContent"] {{
-    background: {sidebar_bg} !important;
-    border-right: 1px solid {border_color} !important;
-}}
+[data-testid="stSidebarContent"] {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EAF5F2 100%) !important;
+    border-right: 1px solid #C6DED7 !important;
+}
 
-[data-testid="stSidebar"] [data-testid="stRadio"] label {{
-    color: {text_primary} !important;
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    color: #173F38 !important;
     font-weight: 600 !important;
     border-radius: 9px;
     padding: 6px 10px;
     transition: background-color 0.2s ease, color 0.2s ease;
-}}
+}
 
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
-    background: {alert_bg} !important;
-    color: {heading_color} !important;
-}}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #D7EEE8 !important;
+    color: #075E54 !important;
+}
 
 /* Cards & Metrics */
 .section-card,
-[data-testid="stMetric"] {{
-    background: {surface_bg} !important;
-    border: 1px solid {border_color} !important;
+[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid #C9E0D9 !important;
     border-radius: 16px !important;
-    box-shadow: {shadow_card};
+    box-shadow: 0 5px 18px rgba(20, 83, 70, 0.06);
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}}
+}
 
 .section-card:hover,
-[data-testid="stMetric"]:hover {{
+[data-testid="stMetric"]:hover {
     transform: translateY(-3px);
-    border-color: {hover_border} !important;
-}}
+    border-color: #55A99A !important;
+    box-shadow: 0 12px 26px rgba(20, 83, 70, 0.13);
+}
 
-[data-testid="stMetric"] {{
+[data-testid="stMetric"] {
     padding: 18px 20px;
-}}
+}
 
-[data-testid="stMetricValue"] {{
-    color: {heading_color} !important;
+[data-testid="stMetricValue"] {
+    color: #087F73 !important;
     font-weight: 750 !important;
-}}
+}
 
 /* Desktop feature card uniform height */
-.section-card {{
+.section-card {
     min-height: 205px;
     padding: 22px;
     margin-bottom: 16px;
@@ -193,91 +141,92 @@ header[data-testid="stHeader"] {{
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-}}
+}
 
-.section-card h3 {{
+.section-card h3 {
     line-height: 1.25 !important;
     margin-top: 0 !important;
     margin-bottom: 10px !important;
-}}
+}
 
-.section-card p {{
+.section-card p {
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
-    color: {text_secondary} !important;
-}}
+    color: #49645E !important;
+}
 
 /* Inputs & Select boxes */
 .stApp input,
 .stApp textarea,
 .stApp [data-baseweb="select"] > div,
-.stApp [data-baseweb="input"] > div {{
-    color: {text_primary} !important;
-    background-color: {input_bg} !important;
-    border-color: {border_color} !important;
-}}
+.stApp [data-baseweb="input"] > div {
+    color: #173F38 !important;
+    background-color: #FFFFFF !important;
+    border-color: #C9E0D9 !important;
+}
 
 .stApp input::placeholder,
-.stApp textarea::placeholder {{
-    color: {text_secondary} !important;
-}}
+.stApp textarea::placeholder {
+    color: #647C75 !important;
+}
 
 /* Buttons */
 .stButton button,
-.stFormSubmitButton button {{
-    background: linear-gradient(110deg, {accent_main}, {accent_bright}) !important;
+.stFormSubmitButton button {
+    background: linear-gradient(110deg, #087F73, #0D9488) !important;
     color: #FFFFFF !important;
-    border: 1px solid {accent_main} !important;
+    border: 1px solid #087F73 !important;
     border-radius: 10px !important;
     min-height: 44px;
     font-weight: 700 !important;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
-}}
+}
 
 .stButton button p,
 .stButton button span,
 .stFormSubmitButton button p,
-.stFormSubmitButton button span {{
+.stFormSubmitButton button span {
     color: #FFFFFF !important;
-}}
+}
 
 .stButton button:hover,
-.stFormSubmitButton button:hover {{
+.stFormSubmitButton button:hover {
+    background: linear-gradient(110deg, #06665D, #087F73) !important;
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(13, 148, 136, 0.28);
-}}
+    box-shadow: 0 7px 18px rgba(8, 127, 115, 0.22);
+}
 
 /* Theme-matched progress bar */
-div[data-testid="stProgress"] > div {{
-    background-color: {progress_track} !important;
+div[data-testid="stProgress"] > div {
+    background-color: #D3E9E3 !important;
     border-radius: 20px !important;
     height: 12px !important;
     overflow: hidden;
-}}
+}
 
-div[data-testid="stProgress"] div[role="progressbar"] > div {{
-    background: linear-gradient(90deg, {accent_main}, {accent_bright}) !important;
+div[data-testid="stProgress"] div[role="progressbar"] > div {
+    background: linear-gradient(90deg, #087F73, #22A699) !important;
     border-radius: 20px !important;
-}}
+}
 
 /* Spinner */
-.stSpinner > div {{
-    border-top-color: {accent_bright} !important;
-}}
+.stSpinner > div {
+    border-top-color: #087F73 !important;
+}
 
 /* Alerts, DataFrames, Containers */
-[data-testid="stAlert"] {{
-    background: {alert_bg} !important;
-    border: 1px solid {alert_border} !important;
+[data-testid="stAlert"] {
+    background: #E5F3EF !important;
+    border: 1px solid #B9DCD2 !important;
     border-radius: 12px !important;
-    color: {text_primary} !important;
-}}
+    color: #183B36 !important;
+}
 
 [data-testid="stAlert"] p,
 [data-testid="stAlert"] span,
-[data-testid="stAlert"] div {{
-    color: {text_primary} !important;
-}}
+[data-testid="stAlert"] div {
+    color: #183B36 !important;
+}
 
 [data-testid="stDataFrame"],
 [data-testid="stTable"],
@@ -285,91 +234,91 @@ div[data-testid="stProgress"] div[role="progressbar"] > div {{
 [data-testid="stTable"] > div,
 .stApp [data-testid="stVerticalBlockBorderWrapper"],
 .stApp [data-testid="stExpander"],
-.stApp [data-testid="stPopover"] {{
-    background-color: {surface_solid} !important;
-    color: {text_primary} !important;
-    border-color: {border_color} !important;
-}}
+.stApp [data-testid="stPopover"] {
+    background-color: #FFFFFF !important;
+    color: #183B36 !important;
+    border-color: #C9E0D9 !important;
+}
 
 [data-testid="stDataFrame"] *,
-[data-testid="stTable"] * {{
-    color: {text_primary} !important;
-}}
+[data-testid="stTable"] * {
+    color: #183B36 !important;
+}
 
-hr {{
-    border-color: {border_color} !important;
-}}
+hr {
+    border-color: #C9DED8 !important;
+}
 
 /* Hide heading anchor links */
 [data-testid="stHeaderActionElements"],
 .stHeading [data-testid="stHeaderActionElements"],
-h1 a, h2 a, h3 a, h4 a {{
+h1 a, h2 a, h3 a, h4 a {
     display: none !important;
-}}
+}
 
-/* Share link pill */
-.share-box {{
-    background: {alert_bg};
-    border: 1px solid {alert_border};
+/* Share link box */
+.share-box {
+    background: #E5F3EF;
+    border: 1px solid #B9DCD2;
     border-radius: 10px;
     padding: 10px 12px;
     font-size: 13px;
     word-break: break-all;
     margin-top: 6px;
-}}
+}
 
-.share-box a {{
-    color: {heading_color} !important;
+.share-box a {
+    color: #087F73 !important;
     font-weight: 600;
     text-decoration: none;
-}}
+}
 
-.share-box a:hover {{
+.share-box a:hover {
     text-decoration: underline;
-}}
+}
 
 /* Mobile responsiveness */
-@media (max-width: 768px) {{
-    .block-container {{
+@media (max-width: 768px) {
+    .block-container {
         padding-top: 1rem !important;
         padding-left: 0.9rem !important;
         padding-right: 0.9rem !important;
         padding-bottom: 2.5rem !important;
-    }}
+    }
 
-    .section-card {{
+    .section-card {
         min-height: auto !important;
         height: auto !important;
         padding: 16px !important;
         margin-bottom: 12px !important;
-    }}
+    }
 
-    [data-testid="stMetric"] {{
+    [data-testid="stMetric"] {
         padding: 14px 16px !important;
         margin-bottom: 10px !important;
-    }}
+    }
 
-    h1 {{
+    h1 {
         font-size: 1.75rem !important;
-    }}
+    }
 
-    h2 {{
+    h2 {
         font-size: 1.35rem !important;
-    }}
+    }
 
-    h3 {{
+    h3 {
         font-size: 1.15rem !important;
-    }}
-}}
+    }
+}
 
 /* Reduced motion preference */
-@media (prefers-reduced-motion: reduce) {{
+@media (prefers-reduced-motion: reduce) {
     .stApp, .section-card, [data-testid="stMetric"],
-    .stButton button, .stFormSubmitButton button {{
+    .stButton button, .stFormSubmitButton button {
         animation: none !important;
         transition: none !important;
-    }}
-}}
+    }
+}
 
 </style>
 """, unsafe_allow_html=True)
@@ -402,22 +351,12 @@ with st.spinner("Loading StrokeRisk AI model and explanation engine..."):
 
 with st.sidebar:
 
-    st.markdown(f"""
-    <h2 style="color:{heading_color}; margin-top:0.2rem; font-size:25px;">🧠 StrokeRisk AI</h2>
+    st.markdown("""
+    <h2 style="color:#087F73; margin-top:0.2rem; font-size:25px;">🧠 StrokeRisk AI</h2>
     <p style="font-size:13px;">
     Explainable Stroke Risk Prediction System
     </p>
     """, unsafe_allow_html=True)
-
-    # Theme toggle
-    toggled_dark = st.toggle(
-        "Dark Mode",
-        value=st.session_state.dark_mode,
-        help="Switch between Dark and Light teal themes"
-    )
-    if toggled_dark != st.session_state.dark_mode:
-        st.session_state.dark_mode = toggled_dark
-        st.rerun()
 
     st.divider()
 
@@ -698,30 +637,29 @@ elif page == "Patient Assessment":
         grouped_shap["Absolute Impact"] = grouped_shap["SHAP Contribution"].abs()
         grouped_shap = grouped_shap.sort_values("Absolute Impact", ascending=True)
 
-        # Theme-aware Matplotlib SHAP chart
+        # Horizontal SHAP chart
         fig, ax = plt.subplots(figsize=(10, 5))
 
         values = grouped_shap["SHAP Contribution"]
         labels = grouped_shap["Factor"]
-        bar_colors = [pos_bar_color if value > 0 else neg_bar_color for value in values]
+        bar_colors = ["#0D9488" if value > 0 else "#E49A78" for value in values]
 
         ax.barh(labels, values, color=bar_colors, height=0.62)
-        ax.axvline(0, color=mpl_text, linewidth=1, alpha=0.6)
+        ax.axvline(0, color="#64748B", linewidth=1)
 
-        ax.set_title("Factors Influencing Model Prediction", fontsize=14, pad=15, color=mpl_text)
-        ax.set_xlabel("SHAP Contribution", color=mpl_text)
+        ax.set_title("Factors Influencing Model Prediction", fontsize=14, pad=15, color="#183B36")
+        ax.set_xlabel("SHAP Contribution", color="#183B36")
         ax.set_ylabel("")
-        ax.tick_params(colors=mpl_text)
+        ax.tick_params(colors="#183B36")
 
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.spines["left"].set_visible(False)
-        ax.spines["bottom"].set_color(mpl_grid)
 
-        ax.grid(axis="x", alpha=0.25, color=mpl_grid)
+        ax.grid(axis="x", alpha=0.18)
 
-        fig.patch.set_facecolor(mpl_fig_bg)
-        ax.set_facecolor(mpl_ax_bg)
+        fig.patch.set_facecolor("white")
+        ax.set_facecolor("white")
 
         plt.tight_layout()
         st.pyplot(fig, use_container_width=True)
@@ -818,13 +756,12 @@ elif page == "Model Performance":
         "PR-AUC": [0.1897, 0.1383, 0.0489]
     })
 
-    # Theme-matched Altair chart (avoids white background box in dark mode)
     chart = (
         alt.Chart(comparison)
-        .mark_bar(cornerRadiusTopLeft=6, cornerRadiusTopRight=6, color=accent_bright)
+        .mark_bar(cornerRadiusTopLeft=6, cornerRadiusTopRight=6, color="#087F73")
         .encode(
-            x=alt.X("Model:N", sort=None, axis=alt.Axis(labelColor=text_primary, titleColor=text_primary)),
-            y=alt.Y("PR-AUC:Q", axis=alt.Axis(labelColor=text_secondary, titleColor=text_primary, gridColor=mpl_grid)),
+            x=alt.X("Model:N", sort=None, axis=alt.Axis(labelColor="#183B36", titleColor="#183B36")),
+            y=alt.Y("PR-AUC:Q", axis=alt.Axis(labelColor="#49645E", titleColor="#183B36", gridColor="#DCEBE6")),
             tooltip=["Model", alt.Tooltip("PR-AUC:Q", format=".4f")]
         )
         .properties(height=320)
