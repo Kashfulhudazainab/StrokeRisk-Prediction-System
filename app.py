@@ -20,11 +20,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-SHARE_URL = (
-    os.getenv("APP_SHARE_URL")
-    or (st.secrets["APP_SHARE_URL"] if "APP_SHARE_URL" in st.secrets else "")
-    or ""
-)
+SHARE_URL = "https://strokerisk-prediction-system-nd8j8vksdkeujtoje6movf.streamlit.app/"
 
 
 # --------------------------------
@@ -54,6 +50,7 @@ def request_sidebar_close():
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* Hide top-right toolbar & menu while keeping sidebar toggle accessible */
 [data-testid="stToolbarActions"],
@@ -340,6 +337,78 @@ h1 a, h2 a, h3 a, h4 a {
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* ===== Visual refresh ===== */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp button,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+}
+
+.stApp {
+    background: radial-gradient(900px 420px at 85% -5%, #D5EFE8 0%, transparent 70%), #F5FAF9 !important;
+    animation: none;
+}
+
+.stApp h1 { font-weight: 800 !important; letter-spacing: -0.025em; }
+.stApp h1::after {
+    content: ""; display: block; width: 56px; height: 5px; margin-top: 10px;
+    border-radius: 5px; background: linear-gradient(90deg, #087F73, #5EC4B6);
+}
+.stApp h2, .stApp h3 { letter-spacing: -0.015em; }
+[data-testid="stSidebar"] h2::after { display: none; }
+
+[data-testid="stSidebar"], [data-testid="stSidebarContent"] { background: #FFFFFF !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] { gap: 4px; width: 100%; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    width: 100%; padding: 10px 12px; border: 1px solid transparent;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: #E3F3EF !important; border-color: #A9D6CB;
+}
+
+.section-card {
+    border-top: 4px solid #0D9488 !important;
+    padding: 26px 24px;
+}
+
+[data-testid="stMetric"] { border-left: 5px solid #0D9488 !important; }
+[data-testid="stMetricValue"] { letter-spacing: -0.02em; }
+
+[data-testid="stForm"] {
+    background: #FFFFFF;
+    border: 1px solid #D3E7E1 !important;
+    border-radius: 20px !important;
+    padding: 28px !important;
+    box-shadow: 0 14px 40px rgba(20, 83, 70, 0.08);
+}
+
+.stApp [data-baseweb="select"] > div,
+.stApp [data-baseweb="input"] {
+    border-radius: 10px !important;
+}
+.stApp [data-baseweb="select"] > div:focus-within,
+.stApp [data-baseweb="input"]:focus-within {
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
+}
+.stApp [data-testid="stNumberInput"] button {
+    background: #E9F5F2 !important; color: #173F38 !important;
+}
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li {
+    background: #FFFFFF !important; color: #173F38 !important;
+}
+[data-baseweb="popover"] li:hover { background: #E3F3EF !important; }
+
+.stFormSubmitButton button { min-height: 52px; font-size: 1.05rem; border-radius: 12px !important; }
+.stApp button:focus-visible { outline: 3px solid #5EC4B6 !important; outline-offset: 2px; }
+
+[data-testid="stImage"] img, [data-testid="stVegaLiteChart"] {
+    background: #FFFFFF; border: 1px solid #D3E7E1; border-radius: 16px; padding: 12px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    [data-testid="stForm"] { padding: 16px !important; border-radius: 16px !important; }
 }
 
 </style>
