@@ -67,7 +67,7 @@ These are model evaluation results, not clinical performance guarantees.
 ## Application Deployment
 
 **Live Application:**  
-https://stroke-risk-prediction-system46564720.streamlit.app/
+https://strokerisk-prediction-system-nd8j8vksdkeujtoje6movf.streamlit.app/
 
 ## Repository Structure
 
